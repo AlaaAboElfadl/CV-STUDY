@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2c5b72">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="CV Study">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <title>الرؤية بالحاسب — منصة المذاكرة التفاعلية | Computer Vision</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout" id="appLayout">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Collapsible Right Sidebar (RTL) -->
+    <aside class="sidebar" id="sidebar" aria-label="القائمة الجانبية">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-badge" dir="ltr">CV</div>
+          <div class="brand-text">
+            <h1>الرؤية بالحاسب</h1>
+            <span dir="ltr">Computer Vision — L3 S1</span>
+          </div>
+        </div>
+        <button class="icon-btn sidebar-close-btn" id="sidebarCloseBtn" title="إغلاق القائمة" aria-label="إغلاق القائمة">X</button>
+      </div>
+
+      <div class="sidebar-search">
+        <input type="search" id="globalSearchInput" placeholder="ابحث في كل المحاضرات والسكاشن..." autocomplete="off">
+      </div>
+
+      <div class="sidebar-progress">
+        <div class="progress-row">
+          <span>التقدم الكلي في المادة</span>
+          <strong id="globalProgressPct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="globalProgressFill" style="width: 0%"></div>
+        </div>
+        <div class="progress-meta" id="globalProgressMeta">0 / 0 سلايد</div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <!-- Populated dynamically by app.js -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="offlineCacheBtn" type="button" style="display:none;margin-bottom:8px;">
+          <span id="offlineCacheLabel">حفظ كل السلايدز للأوفلاين (496)</span>
+        </button>
+        <button class="theme-toggle-btn" id="themeToggleBtn" type="button">
+          <span id="themeToggleLabel">الوضع الداكن</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="icon-btn" id="sidebarToggleBtn" type="button" title="إظهار أو إخفاء القائمة" aria-label="القائمة">القائمة</button>
+          <div class="topbar-crumb" id="topbarCrumb">الصفحة الرئيسية</div>
+        </div>
+        <div class="topbar-left">
+          <button class="btn btn-ghost btn-sm" id="topbarThemeBtn" type="button">الوضع الداكن</button>
+        </div>
+      </header>
+
+      <main class="content-area" id="mainContent">
+        <!-- Populated dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Full-Screen Slide Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true" role="dialog" aria-label="عارض السلايد المكبر">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div class="lightbox-title" id="lightboxTitle">السلايد</div>
+        <div class="lightbox-actions">
+          <button class="btn btn-ghost btn-sm" id="lightboxPrevBtn" type="button">السابق</button>
+          <span class="lightbox-counter" id="lightboxCounter"></span>
+          <button class="btn btn-ghost btn-sm" id="lightboxNextBtn" type="button">التالي</button>
+          <button class="btn btn-secondary btn-sm" id="lightboxCloseBtn" type="button">إغلاق (Esc)</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="سلايد مكبر">
+      </div>
+    </div>
+  </div>
+
+  <!-- Offline Course Data Registry -->
+  <script>
+    window.COURSE_DATA = { modules: [], questionBank: [] };
+  </script>
+
+  <!-- Lectures -->
+  <script src="data/chapter1.js"></script>
+  <script src="data/chapter2.js"></script>
+  <script src="data/chapter3_1.js"></script>
+  <script src="data/chapter3_2.js"></script>
+
+  <!-- Sections -->
+  <script src="data/sections_1_2.js"></script>
+  <script src="data/sections_3_4.js"></script>
+  <script src="data/section5.js"></script>
+  <script src="data/section6.js"></script>
+  <script src="data/section7.js"></script>
+  <script src="data/section8.js"></script>
+  <script src="data/section9.js"></script>
+  <script src="data/section10.js"></script>
+
+  <!-- Question Bank -->
+  <script src="data/question_bank.js"></script>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
